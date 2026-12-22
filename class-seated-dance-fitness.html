@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Mega Dance Fitness - Seated Dance Fitness</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#FFF8EE;color:#2B0A3D}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:#000;overflow:hidden}
+  .nav img{height:90px;width:auto;display:block;margin:-6px 0}
+  .nav a{color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+  .wrap{max-width:800px;margin:0 auto;padding:40px 24px}
+  h1{font-family:'Fredoka',sans-serif;font-size:30px;margin:0 0 6px 0}
+  p.sub{color:#7B2CBF;margin:0 0 30px 0}
+  .back{display:inline-block;margin-bottom:20px;color:#7B2CBF;font-weight:700;text-decoration:none}
+  .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(43,10,61,.08)}
+  .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#60A5FA,#2B0A3D);display:flex;align-items:center;justify-content:center;color:#fff;font-size:60px}
+  .card .body{padding:24px}
+  .level{display:inline-block;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px;background:#f3e8ff;color:#6b21a8}
+  .card h3{margin:0 0 6px 0;font-size:22px;font-family:'Fredoka',sans-serif}
+  .card .meta{color:#7B2CBF;font-size:14px;margin-bottom:18px}
+  .playbtn{display:inline-block;background:#FFB703;color:#2B0A3D;font-weight:800;border-radius:999px;padding:12px 26px;font-size:15px;text-decoration:none;font-family:'Fredoka',sans-serif}
+  #gate{max-width:420px;margin:80px auto;text-align:center}
+  #gate a{color:#7B2CBF;font-weight:700}
+</style>
+</head>
+<body>
+
+<div id="gate" style="display:none">
+  <h1>Members only</h1>
+  <p class="sub">Please log in to see this class.</p>
+  <a href="login.html">&larr; Go to Log In</a>
+</div>
+
+<div id="content" style="display:none">
+  <div class="nav">
+    <img src="assets/logo.jpg" alt="UMD">
+    <a href="login.html" id="accountLink">My Account</a>
+  </div>
+  <div class="wrap">
+    <a class="back" href="members.html">&larr; All My Classes</a>
+    <h1>Seated Dance Fitness</h1>
+    <p class="sub">Low-impact, seated dance fitness for seniors & limited mobility.</p>
+
+    <div class="card">
+      <div class="thumb">&#128247;</div>
+      <div class="body">
+        <span class="level">Seated</span>
+        <h3>Seated Dance Fitness</h3>
+        <div class="meta">15 min &middot; Easy</div>
+        <a class="playbtn" href="#">&#9654; Play sample</a>
+      </div>
+    </div>
+
+    <p style="margin-top:28px;color:#9b8aa8;font-size:13px">
+      Sample video coming soon &mdash; tell Claude the instructor name and video link to add it here.
+    </p>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://ooxgnsqderotynbjqqrw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6IPgfBRqAnG-SzP8st7EBA_bHSPnWRt";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+async function checkAccess(){
+  const { data: { session } } = await sb.auth.getSession();
+  if(session){
+    document.getElementById('content').style.display = 'block';
+    document.getElementById('accountLink').textContent = session.user.email;
+  } else {
+    document.getElementById('gate').style.display = 'block';
+  }
+}
+checkAccess();
+</script>
+</body>
+</html>
