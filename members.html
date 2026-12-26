@@ -30,6 +30,8 @@
   #gate{max-width:420px;margin:80px auto;text-align:center}
   #gate a{color:#7B2CBF;font-weight:700}
   .lockmsg{display:none}
+  .plancard{background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 24px rgba(43,10,61,.08)}
+  .plancard .subbtn{display:block;text-align:center;background:#FFB703;color:#2B0A3D;font-weight:800;border-radius:999px;padding:10px 18px;font-size:14px;text-decoration:none;margin-top:10px;font-family:'Fredoka',sans-serif}
 </style>
 </head>
 <body>
@@ -38,6 +40,39 @@
   <h1>Members only</h1>
   <p class="sub">Please log in to see your classes.</p>
   <a href="login.html">&larr; Go to Log In</a>
+</div>
+
+<div id="payGate" style="display:none;max-width:760px;margin:0 auto;padding:0 24px 60px 24px">
+  <div class="nav">
+    <img src="assets/logo.jpg" alt="UMD">
+    <a href="login.html" id="payGateAccountLink">My Account</a>
+  </div>
+  <div style="text-align:center;margin-top:48px">
+    <h1>Almost there!</h1>
+    <p class="sub">You're logged in as <b id="payGateEmail"></b>, but you don't have an active subscription yet.</p>
+    <p class="sub">Pick a plan to unlock your classes:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:left;margin-top:12px">
+      <div class="plancard">
+        <div style="font-size:13px;font-weight:700;color:#7B2CBF">SOLO</div>
+        <div style="font-size:26px;font-weight:800;font-family:'Fredoka',sans-serif;margin:4px 0">RM29/mo</div>
+        <div style="font-size:13px;color:#6b5878">1 person &middot; all class types</div>
+        <a href="https://buy.stripe.com/test_bJe7sE4gw4uF7aU2sG63K00" class="subbtn">Subscribe</a>
+      </div>
+      <div class="plancard" style="border:3px solid #FFB703">
+        <div style="font-size:13px;font-weight:700;color:#7B2CBF">COUPLES</div>
+        <div style="font-size:26px;font-weight:800;font-family:'Fredoka',sans-serif;margin:4px 0">RM59/mo</div>
+        <div style="font-size:13px;color:#6b5878">2 people &middot; unlimited classes</div>
+        <a href="https://buy.stripe.com/test_9B68wI9AQe5fdzigjw63K01" class="subbtn">Subscribe</a>
+      </div>
+      <div class="plancard">
+        <div style="font-size:13px;font-weight:700;color:#7B2CBF">MOTHER/FATHER &amp; CHILD</div>
+        <div style="font-size:26px;font-weight:800;font-family:'Fredoka',sans-serif;margin:4px 0">RM59/mo</div>
+        <div style="font-size:13px;color:#6b5878">2 people &middot; unlimited classes</div>
+        <a href="https://buy.stripe.com/test_dRm00c5kA3qBfHq4AO63K02" class="subbtn">Subscribe</a>
+      </div>
+    </div>
+    <p style="margin-top:28px;font-size:13px;color:#9b8aa8">Already subscribed just now? <a href="javascript:location.reload()" style="color:#7B2CBF;font-weight:700">Refresh this page</a></p>
+  </div>
 </div>
 
 <div id="content" style="display:none">
@@ -123,13 +158,24 @@ let currentUserId = null;
 
 async function checkAccess(){
   const { data: { session } } = await sb.auth.getSession();
-  if(session){
+  if(!session){
+    document.getElementById('gate').style.display = 'block';
+    return;
+  }
+  currentUserId = session.user.id;
+  const email = session.user.email;
+
+  const { data, error } = await sb.from('member_plans').select('status').eq('email', email).maybeSingle();
+  if(error){ console.log(error); }
+
+  if(data && data.status === 'active'){
     document.getElementById('content').style.display = 'block';
-    document.getElementById('accountLink').textContent = session.user.email;
-    currentUserId = session.user.id;
+    document.getElementById('accountLink').textContent = email;
     loadChallenge();
   } else {
-    document.getElementById('gate').style.display = 'block';
+    document.getElementById('payGate').style.display = 'block';
+    document.getElementById('payGateEmail').textContent = email;
+    document.getElementById('payGateAccountLink').textContent = email;
   }
 }
 
