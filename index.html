@@ -251,34 +251,51 @@ a{color:#7B2CBF}
   <!-- LIVE CLASSES -->
   <div style="padding:64px 48px;background:#FFF1DC">
     <div style="max-width:1120px;margin:0 auto">
-      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px">
-        <span style="display:inline-flex;align-items:center;gap:6px;background:#E63946;color:#fff;font-size:13px;font-weight:800;letter-spacing:1px;padding:6px 14px;border-radius:999px">
-          <span style="width:8px;height:8px;border-radius:999px;background:#fff;animation:pulse 1.5s infinite"></span>LIVE
-        </span>
-      </div>
       <h2 style="font-family:'Fredoka',sans-serif;font-size:34px;font-weight:700;margin:0 0 8px;text-align:center;color:#2B0A3D">Join a Live Class</h2>
-      <div style="text-align:center;font-size:17px;color:#6b5878;margin-bottom:40px">Dance together in real time with instructors and other members, worldwide</div>
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <div style="display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:20px 24px;flex-wrap:wrap;border:2px solid #E63946">
-          <span style="display:inline-flex;align-items:center;gap:6px;background:#E63946;color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;flex-shrink:0">
-            <span style="width:7px;height:7px;border-radius:999px;background:#fff;animation:pulse 1.5s infinite"></span>LIVE NOW
-          </span>
-          <div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">[LIVE CLASS NAME]</div><div style="font-size:14px;color:#6b5878">Started [TIME] &middot; with [INSTRUCTOR NAME]</div></div>
-          <a href="live.html" class="btn btn-primary" style="padding:10px 22px;font-size:15px">Join Now</a>
-        </div>
-        <div style="display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:20px 24px;flex-wrap:wrap">
-          <div style="width:80px;flex-shrink:0;text-align:center"><div style="font-size:13px;font-weight:800;color:#7B2CBF">[DAY]</div><div style="font-size:15px;font-weight:700">[TIME]</div></div>
-          <div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">[UPCOMING CLASS NAME]</div><div style="font-size:14px;color:#6b5878">with [INSTRUCTOR NAME] &middot; Live &middot; Reminder available</div></div>
-          <a href="live.html" class="btn" style="background:#7B2CBF;color:#fff;padding:10px 22px;font-size:15px">Remind Me</a>
-        </div>
-        <div style="display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:20px 24px;flex-wrap:wrap">
-          <div style="width:80px;flex-shrink:0;text-align:center"><div style="font-size:13px;font-weight:800;color:#7B2CBF">[DAY]</div><div style="font-size:15px;font-weight:700">[TIME]</div></div>
-          <div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">[UPCOMING CLASS NAME]</div><div style="font-size:14px;color:#6b5878">with [INSTRUCTOR NAME] &middot; Live &middot; Reminder available</div></div>
-          <a href="live.html" class="btn" style="background:#7B2CBF;color:#fff;padding:10px 22px;font-size:15px">Remind Me</a>
-        </div>
-      </div>
+      <div style="text-align:center;font-size:17px;color:#6b5878;margin-bottom:8px">Dance together in real time with instructors and other members, worldwide</div>
+      <div style="text-align:center;font-size:13px;color:#9a8aa6;margin-bottom:40px">Times shown in Malaysia time, and automatically converted to your own local time</div>
+      <div id="liveScheduleList" style="display:flex;flex-direction:column;gap:16px"></div>
     </div>
   </div>
+
+  <script>
+  (function(){
+    const classes = [
+      { dow: 1, hour: 20, min: 30, name: "Live Dance Fitness Class", instructor: "Nithian" },
+      { dow: 2, hour: 20, min: 30, name: "Live Dance Fitness Class", instructor: "Nithian" },
+      { dow: 4, hour: 20, min: 30, name: "Live Dance Fitness Class", instructor: "Nithian" },
+      { dow: 6, hour: 8,  min: 30, name: "Live Dance Fitness Class", instructor: "Nithian" }
+    ];
+
+    function nextOccurrenceUTC(dow, hourMY, minMY){
+      const utcHour = hourMY - 8;
+      const now = new Date();
+      let d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), utcHour, minMY, 0));
+      const currentDow = d.getUTCDay();
+      let diff = (dow - currentDow + 7) % 7;
+      d.setUTCDate(d.getUTCDate() + diff);
+      if (d.getTime() < now.getTime()) d.setUTCDate(d.getUTCDate() + 7);
+      return d;
+    }
+
+    const list = document.getElementById('liveScheduleList');
+    if(!list) return;
+    const items = classes.map(c => ({ c, date: nextOccurrenceUTC(c.dow, c.hour, c.min) }))
+                          .sort((a,b) => a.date - b.date);
+
+    items.forEach(({c, date}) => {
+      const myLabel = date.toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+      const localLabel = date.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+
+      const row = document.createElement('div');
+      row.style.cssText = "display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:20px 24px;flex-wrap:wrap";
+      row.innerHTML = '<div style="width:160px;flex-shrink:0;text-align:center"><div style="font-size:13px;font-weight:800;color:#7B2CBF">' + myLabel + ' MY</div><div style="font-size:12px;color:#9a8aa6">' + localLabel + ' your time</div></div>' +
+        '<div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">' + c.name + '</div><div style="font-size:14px;color:#6b5878">with ' + c.instructor + ' &middot; Live &middot; Reminder available</div></div>' +
+        '<a href="live.html" class="btn" style="background:#7B2CBF;color:#fff;padding:10px 22px;font-size:15px;text-decoration:none">Remind Me</a>';
+      list.appendChild(row);
+    });
+  })();
+  </script>
 
   <!-- PRICING -->
   <div style="padding:64px 48px">
