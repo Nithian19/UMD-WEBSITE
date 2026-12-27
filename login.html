@@ -91,7 +91,8 @@
     <div class="account-box">
       <h1>You're in!</h1>
       <div class="email" id="currentEmail"></div>
-      <a class="btn btn-primary" href="members.html" style="display:block;text-decoration:none">Go to My Classes</a>
+      <a class="btn btn-primary" id="memberLink" href="members.html" style="display:block;text-decoration:none">Go to My Classes</a>
+      <a class="btn btn-primary" id="instructorLink" href="live.html" style="display:none;text-decoration:none;background:#06D6A0">Go to Live Class (Instructor)</a>
       <button class="btn" style="background:#f0e8f7;color:#7B2CBF;margin-top:10px" id="doLogout">Log out</button>
     </div>
   </div>
@@ -173,6 +174,20 @@ async function checkSession(){
     document.getElementById('loggedOutView').style.display = 'none';
     document.getElementById('loggedInView').style.display = 'block';
     document.getElementById('currentEmail').textContent = session.user.email;
+
+    // instructor vs regular member: instructors only get the Live Class link,
+    // not the member dashboard (members.html already hides others' data via
+    // RLS, but instructors shouldn't even be pointed at it)
+    const memberLink = document.getElementById('memberLink');
+    const instructorLink = document.getElementById('instructorLink');
+    const { data: roleRow } = await sb.from('app_roles').select('role').eq('email', session.user.email).maybeSingle();
+    if(roleRow && roleRow.role === 'instructor'){
+      memberLink.style.display = 'none';
+      instructorLink.style.display = 'block';
+    } else {
+      memberLink.style.display = 'block';
+      instructorLink.style.display = 'none';
+    }
   } else {
     document.getElementById('loggedOutView').style.display = 'block';
     document.getElementById('loggedInView').style.display = 'none';
