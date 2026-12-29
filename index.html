@@ -188,7 +188,7 @@ a{color:#7B2CBF}
         </div>
         <div style="font-size:14px;font-weight:800;letter-spacing:2px;color:#cbb3dd;margin-bottom:14px">OUR PROGRAMS</div>
         <div style="display:flex;gap:14px;flex-wrap:wrap">
-          <a href="class-adult-zumba.html" style="text-decoration:none;border:2px solid #FF6B9D;border-radius:12px;padding:10px 18px;text-align:center;box-shadow:0 0 14px rgba(255,107,157,0.3)"><div style="font-family:'Fredoka',sans-serif;font-size:15px;font-weight:700;color:#FF6B9D">Dance Fitness</div></a>
+          <a href="class-adult-zumba.html" style="text-decoration:none;border:2px solid #FF6B9D;border-radius:12px;padding:10px 18px;text-align:center;box-shadow:0 0 14px rgba(255,107,157,0.3)"><div style="font-family:'Fredoka',sans-serif;font-size:15px;font-weight:700;color:#FF6B9D">Adult Dance Fitness</div></a>
           <a href="class-kids-dance.html" style="text-decoration:none;border:2px solid #06D6A0;border-radius:12px;padding:10px 18px;text-align:center;box-shadow:0 0 14px rgba(6,214,160,0.3)"><div style="font-family:'Fredoka',sans-serif;font-size:15px;font-weight:700;color:#06D6A0">Kids Dance Classes</div><div style="font-size:11px;color:#cbb3dd">(Modern Basic)</div></a>
           <a href="class-seated-dance-fitness.html" style="text-decoration:none;border:2px solid #60A5FA;border-radius:12px;padding:10px 18px;text-align:center;box-shadow:0 0 14px rgba(96,165,250,0.3)"><div style="font-family:'Fredoka',sans-serif;font-size:15px;font-weight:700;color:#60A5FA">Seated Dance Fitness</div><div style="font-size:11px;color:#cbb3dd">For seniors &amp; limited mobility</div></a>
         </div>
@@ -230,11 +230,11 @@ a{color:#7B2CBF}
       <div style="display:flex;flex-direction:column;gap:16px">
         <a href="class-kids-dance.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:20px;background:rgba(255,255,255,0.06);border-radius:16px;padding:20px 24px;flex-wrap:wrap">
           <div style="width:52px;height:52px;border-radius:999px;background:#06D6A0;color:#2B0A3D;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">&#9654;</div>
-          <div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">Kids Dance Classes</div><div style="font-size:14px;color:#cbb3dd">40 min &middot; Easy</div></div>
+          <div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">Kids Dance Classes</div><div style="font-size:14px;color:#cbb3dd">60 min &middot; Easy</div></div>
         </a>
         <a href="class-adult-zumba.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:20px;background:rgba(255,255,255,0.06);border-radius:16px;padding:20px 24px;flex-wrap:wrap">
           <div style="width:52px;height:52px;border-radius:999px;background:#FFB703;color:#2B0A3D;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">&#9654;</div>
-          <div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">Dance Fitness</div><div style="font-size:14px;color:#cbb3dd">40 min &middot; Medium</div></div>
+          <div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">Adult Dance Fitness</div><div style="font-size:14px;color:#cbb3dd">60 min &middot; Medium</div></div>
         </a>
         <a href="class-seated-dance-fitness.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:20px;background:rgba(255,255,255,0.06);border-radius:16px;padding:20px 24px;flex-wrap:wrap">
           <div style="width:52px;height:52px;border-radius:999px;background:#60A5FA;color:#2B0A3D;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">&#9654;</div>
@@ -257,12 +257,12 @@ a{color:#7B2CBF}
   <script>
   (function(){
     const classes = [
-      { dow: 1, hour: 20, min: 30, name: "Live Adult Dance Fitness", instructor: "Nithian" },
-      { dow: 2, hour: 20, min: 30, name: "Live Kids Dance Class", instructor: "Nithian" },
-      { dow: 3, hour: 21, min: 30, name: "Live Adult Dance Fitness", instructor: "Nithian" },
-      { dow: 4, hour: 20, min: 30, name: "Live Adult Dance Fitness", instructor: "Nithian" },
-      { dow: 5, hour: 21, min: 30, name: "Live Adult Dance Fitness", instructor: "Nithian" },
-      { dow: 6, hour: 8, min: 30, name: "Live Kids Dance Class", instructor: "Nithian" }
+      { dow: 1, hour: 20, min: 30, name: "Live Adult Dance Fitness", instructor: "Nithian", mins: 60 },
+      { dow: 2, hour: 20, min: 30, name: "Live Kids Dance Class", instructor: "Nithian", mins: 60 },
+      { dow: 3, hour: 21, min: 30, name: "Live Adult Dance Fitness", instructor: "Nithian", mins: 60 },
+      { dow: 4, hour: 20, min: 30, name: "Live Adult Dance Fitness", instructor: "Nithian", mins: 60 },
+      { dow: 5, hour: 21, min: 30, name: "Live Adult Dance Fitness", instructor: "Nithian", mins: 60 },
+      { dow: 6, hour: 8, min: 30, name: "Live Kids Dance Class", instructor: "Nithian", mins: 60 }
     ];
 
     function nextOccurrenceUTC(dow, hourMY, minMY){
@@ -278,20 +278,25 @@ a{color:#7B2CBF}
 
     const list = document.getElementById('liveScheduleList');
     if(!list) return;
-    const items = classes.map(c => ({ c, date: nextOccurrenceUTC(c.dow, c.hour, c.min) }))
-                          .sort((a,b) => a.date - b.date);
+    const items = classes.map(c => ({ c, date: nextOccurrenceUTC(c.dow, c.hour, c.min) }));
 
     items.forEach(({c, date}) => {
-      const myLabel = date.toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short', hour: 'numeric', minute: '2-digit' });
-      const localLabel = date.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+      const myLabel = date.toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+      const localLabel = date.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
 
       const row = document.createElement('div');
       row.style.cssText = "display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:20px 24px;flex-wrap:wrap";
       row.innerHTML = '<div style="width:160px;flex-shrink:0;text-align:center"><div style="font-size:13px;font-weight:800;color:#7B2CBF">' + myLabel + ' MY</div><div style="font-size:12px;color:#9a8aa6">' + localLabel + ' your time</div></div>' +
-        '<div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">' + c.name + '</div><div style="font-size:14px;color:#6b5878">with ' + c.instructor + ' &middot; Live &middot; Reminder available</div></div>' +
+        '<div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">' + c.name + '</div><div style="font-size:14px;color:#6b5878">with ' + c.instructor + ' &middot; ' + c.mins + ' min &middot; Live &middot; Reminder available</div></div>' +
         '<a href="live.html" class="btn" style="background:#7B2CBF;color:#fff;padding:10px 22px;font-size:15px;text-decoration:none">Remind Me</a>';
       list.appendChild(row);
     });
+
+    const seatedRow = document.createElement('div');
+    seatedRow.style.cssText = "display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:20px 24px;flex-wrap:wrap;opacity:.7";
+    seatedRow.innerHTML = '<div style="width:160px;flex-shrink:0;text-align:center"><div style="font-size:13px;font-weight:800;color:#9a8aa6">Coming soon</div></div>' +
+      '<div style="flex:1 1 200px"><div style="font-size:18px;font-weight:700">Live Seated Dance Fitness</div><div style="font-size:14px;color:#6b5878">Schedule to be announced</div></div>';
+    list.appendChild(seatedRow);
   })();
   </script>
 
@@ -305,22 +310,22 @@ a{color:#7B2CBF}
           <div style="font-size:15px;font-weight:700;color:#7B2CBF">SOLO</div>
           <div style="font-size:34px;font-weight:800;font-family:'Fredoka',sans-serif">RM29 / mo</div>
           <div style="font-size:14px;color:#6b5878">1 person &middot; cancel anytime</div>
-          <div style="font-size:13px;color:#2B0A3D;background:#FFF1DC;border-radius:10px;padding:8px 10px;line-height:1.6">Includes: Dance Fitness, Kids Dance Classes, Seated Dance Fitness</div>
-          <a href="https://buy.stripe.com/test_bJe7sE4gw4uF7aU2sG63K00" class="btn btn-primary" style="text-align:center;margin-top:12px">Subscribe</a>
+          <div style="font-size:13px;color:#2B0A3D;background:#FFF1DC;border-radius:10px;padding:8px 10px;line-height:1.6">Includes: Adult Dance Fitness, Kids Dance Classes, Seated Dance Fitness</div>
+          <a href="https://buy.stripe.com/14A14f621cai59H0R7gw001" class="btn btn-primary" style="text-align:center;margin-top:12px">Subscribe</a>
         </div>
         <div class="pricecard" style="border:3px solid #FFB703">
           <div style="font-size:15px;font-weight:700;color:#7B2CBF">COUPLES</div>
           <div style="font-size:34px;font-weight:800;font-family:'Fredoka',sans-serif">RM59 / mo</div>
           <div style="font-size:14px;color:#6b5878">2 people &middot; cancel anytime</div>
-          <div style="font-size:13px;color:#2B0A3D;background:#FFF1DC;border-radius:10px;padding:8px 10px;line-height:1.6">Includes: Dance Fitness, Kids Dance Classes, Seated Dance Fitness</div>
-          <a href="https://buy.stripe.com/test_9B68wI9AQe5fdzigjw63K01" class="btn btn-primary" style="text-align:center;margin-top:12px">Subscribe</a>
+          <div style="font-size:13px;color:#2B0A3D;background:#FFF1DC;border-radius:10px;padding:8px 10px;line-height:1.6">Includes: Adult Dance Fitness, Kids Dance Classes, Seated Dance Fitness</div>
+          <a href="https://buy.stripe.com/5kQ6oz3TTeiqau1bvLgw002" class="btn btn-primary" style="text-align:center;margin-top:12px">Subscribe</a>
         </div>
         <div class="pricecard">
           <div style="font-size:15px;font-weight:700;color:#7B2CBF">MOTHER / FATHER &amp; CHILD</div>
           <div style="font-size:34px;font-weight:800;font-family:'Fredoka',sans-serif">RM59 / mo</div>
           <div style="font-size:14px;color:#6b5878">2 people (any parent + child) &middot; cancel anytime</div>
-          <div style="font-size:13px;color:#2B0A3D;background:#FFF1DC;border-radius:10px;padding:8px 10px;line-height:1.6">Includes: Dance Fitness, Kids Dance Classes, Seated Dance Fitness</div>
-          <a href="https://buy.stripe.com/test_dRm00c5kA3qBfHq4AO63K02" class="btn btn-primary" style="text-align:center;margin-top:12px">Subscribe</a>
+          <div style="font-size:13px;color:#2B0A3D;background:#FFF1DC;border-radius:10px;padding:8px 10px;line-height:1.6">Includes: Adult Dance Fitness, Kids Dance Classes, Seated Dance Fitness</div>
+          <a href="https://buy.stripe.com/28E9AL1LL1vE8lT1Vbgw003" class="btn btn-primary" style="text-align:center;margin-top:12px">Subscribe</a>
         </div>
       </div>
     </div>

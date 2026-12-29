@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal Mega Dance Fitness - Dance Fitness</title>
+<title>Universal Mega Dance Fitness - Adult Dance Fitness</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player"></script>
@@ -29,14 +29,20 @@
 </head>
 <body>
 
-<div id="content">
+<div id="gate" style="display:none">
+  <h1>Members only</h1>
+  <p class="sub">Please log in to see this class.</p>
+  <a href="login.html">&larr; Go to Log In</a>
+</div>
+
+<div id="content" style="display:none">
   <div class="nav">
     <img src="assets/logo.jpg" alt="UMD">
     <a href="login.html" id="accountLink">My Account</a>
   </div>
   <div class="wrap">
     <a class="back" href="members.html">&larr; All My Classes</a>
-    <h1>Dance Fitness</h1>
+    <h1>Adult Dance Fitness</h1>
     <p class="sub">High-energy dance fitness for adults.</p>
 
     <div class="card">
@@ -50,8 +56,8 @@
       </div>
       <div class="body">
         <span class="level">Adults</span>
-        <h3>Dance Fitness</h3>
-        <div class="meta">40 min &middot; Burn</div>
+        <h3>Adult Dance Fitness</h3>
+        <div class="meta">60 min &middot; Burn</div>
       </div>
     </div>
   </div>
@@ -65,7 +71,10 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 async function checkAccess(){
   const { data: { session } } = await sb.auth.getSession();
   if(session){
+    document.getElementById('content').style.display = 'block';
     document.getElementById('accountLink').textContent = session.user.email;
+  } else {
+    document.getElementById('gate').style.display = 'block';
   }
 }
 checkAccess();
