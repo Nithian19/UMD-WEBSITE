@@ -25,14 +25,26 @@
   .playbtn{display:inline-block;background:#FFB703;color:#2B0A3D;font-weight:800;border-radius:999px;padding:12px 26px;font-size:15px;text-decoration:none;font-family:'Fredoka',sans-serif}
   #gate{max-width:420px;margin:80px auto;text-align:center}
   #gate a{color:#7B2CBF;font-weight:700}
+  .codebox{margin-top:28px;padding:22px;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(43,10,61,.08)}
+  .codebox input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:2px solid #eee0f5;font-size:16px;text-align:center;text-transform:uppercase;font-weight:700;letter-spacing:1px}
+  .codebox button{margin-top:10px;width:100%;padding:12px;border:none;border-radius:999px;background:#7B2CBF;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+  .codemsg{margin-top:10px;font-size:14px;min-height:18px}
+  .codemsg.err{color:#b00020}
+  .codemsg.ok{color:#06a06a}
 </style>
 </head>
 <body>
 
 <div id="gate" style="display:none">
   <h1>Members only</h1>
-  <p class="sub">Please log in to see this class.</p>
+  <p class="sub">Log in, or enter your class code below.</p>
   <a href="login.html">&larr; Go to Log In</a>
+  <div class="codebox">
+    <div style="font-weight:800;margin-bottom:10px">Have a class code?</div>
+    <input id="codeInput" placeholder="e.g. NITHIAN19" maxlength="20">
+    <button id="codeBtn" onclick="redeemCode()">Unlock this class</button>
+    <div id="codeMsg" class="codemsg"></div>
+  </div>
 </div>
 
 <div id="content" style="display:none">
@@ -68,14 +80,73 @@ const SUPABASE_URL = "https://ooxgnsqderotynbjqqrw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6IPgfBRqAnG-SzP8st7EBA_bHSPnWRt";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+const THIS_CLASS = "adult_dance_fitness";
+const REDEEM_URL = "https://ooxgnsqderotynbjqqrw.supabase.co/functions/v1/redeem-code";
+
+function getDeviceId(){
+  let id = localStorage.getItem('umd_device_id');
+  if(!id){
+    id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+    localStorage.setItem('umd_device_id', id);
+  }
+  return id;
+}
+
+function showContent(){
+  document.getElementById('content').style.display = 'block';
+  document.getElementById('gate').style.display = 'none';
+}
+
+async function tryStoredCode(){
+  const stored = localStorage.getItem('umd_code_' + THIS_CLASS);
+  if(!stored) return false;
+  return await attemptCode(stored, true);
+}
+
+async function attemptCode(code, silent){
+  const msg = document.getElementById('codeMsg');
+  try{
+    const res = await fetch(REDEEM_URL, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json', 'Authorization':'Bearer ' + SUPABASE_PUBLISHABLE_KEY},
+      body: JSON.stringify({ code: code, device_id: getDeviceId() })
+    });
+    const data = await res.json();
+    if(data.ok && data.class_type === THIS_CLASS){
+      localStorage.setItem('umd_code_' + THIS_CLASS, code);
+      showContent();
+      return true;
+    } else if(data.ok && data.class_type !== THIS_CLASS){
+      if(!silent){ msg.textContent = "This code is not for this class."; msg.className = "codemsg err"; }
+    } else if(data.reason === 'wrong_device'){
+      if(!silent){ msg.textContent = "This code is already used on another device."; msg.className = "codemsg err"; }
+    } else if(data.reason === 'revoked'){
+      if(!silent){ msg.textContent = "This code is no longer valid."; msg.className = "codemsg err"; }
+    } else {
+      if(!silent){ msg.textContent = "Code not found. Please check and try again."; msg.className = "codemsg err"; }
+    }
+  } catch(e){
+    if(!silent){ msg.textContent = "Could not check code. Please try again."; msg.className = "codemsg err"; }
+  }
+  return false;
+}
+
+async function redeemCode(){
+  const code = document.getElementById('codeInput').value.trim().toUpperCase();
+  if(!code) return;
+  document.getElementById('codeMsg').textContent = '';
+  await attemptCode(code, false);
+}
+
 async function checkAccess(){
   const { data: { session } } = await sb.auth.getSession();
   if(session){
-    document.getElementById('content').style.display = 'block';
     document.getElementById('accountLink').textContent = session.user.email;
-  } else {
-    document.getElementById('gate').style.display = 'block';
+    showContent();
+    return;
   }
+  if(await tryStoredCode()) return;
+  document.getElementById('gate').style.display = 'block';
 }
 checkAccess();
 </script>
